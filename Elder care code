@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elder Care Services</title>
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --paper: #fbfaf8;
+    --ink: #33363a;
+    --muted: #6a6e73;
+    --slate: #4a5560;
+    --slate-dark: #36404a;
+    --taupe: #b5a791;
+    --line: #e2dfd8;
+    --soft: #eceae5;
+    --wa: #25d366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  h1, h2, h3 { font-family: "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.25; font-weight: 600; }
+  a { color: var(--slate-dark); }
+
+  header.site {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(245, 243, 239, 0.97);
+    border-bottom: 1px solid var(--line);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; flex-wrap: wrap; gap: 12px; }
+  .brand { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 600; font-size: 1.2rem; color: var(--slate-dark); text-decoration: none; }
+  .nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+  .nav a { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.98rem; color: var(--ink); text-decoration: none; }
+  .nav a:hover { color: var(--slate); }
+  .nav .phone { font-weight: 600; color: var(--slate-dark); }
+
+  .hero {
+    padding: 88px 0 80px;
+    background: linear-gradient(135deg, #1f8a8a 0%, #2fa39a 55%, #e0a43b 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .eyebrow { color: #fff3d6; }
+  .hero h1 { font-size: 2.8rem; max-width: 760px; color: #ffffff; margin-bottom: 20px; }
+  .hero p { max-width: 640px; font-size: 1.18rem; color: #f2fbfa; margin-bottom: 28px; }
+  .hero .phone-line { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 1.05rem; color: #ffffff; margin-bottom: 32px; }
+  .hero .phone-line a { font-weight: 600; color: #ffffff; }
+  .hero .btn { background: #ffffff; color: #1f6f6c; }
+  .hero .btn:hover { background: #fff3d6; color: #1f6f6c; }
+  .hero .btn-outline { background: transparent; color: #ffffff; border: 1px solid #ffffff; }
+  .hero .btn-outline:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
+  .btn {
+    display: inline-block; padding: 13px 26px; border-radius: 6px;
+    background: var(--slate-dark); color: #fff; text-decoration: none;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 1rem; font-weight: 600;
+    margin-right: 10px; margin-bottom: 10px;
+  }
+  .btn:hover { background: var(--slate); }
+  .btn-outline { background: transparent; color: var(--slate-dark); border: 1px solid var(--slate-dark); }
+  .btn-outline:hover { background: var(--soft); color: var(--slate-dark); }
+
+  .personal {
+    padding: 56px 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .personal blockquote {
+    font-size: 1.2rem; font-style: italic; color: var(--slate-dark);
+    border-left: 3px solid var(--taupe); padding: 6px 0 6px 22px; max-width: 760px;
+  }
+  .personal .sign { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.95rem; color: var(--muted); margin-top: 12px; padding-left: 25px; }
+
+  section.block { padding: 72px 0; }
+  section.block.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .eyebrow { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--taupe); font-weight: 700; margin-bottom: 8px; }
+  h2.section-title { font-size: 2rem; color: var(--slate-dark); margin-bottom: 12px; }
+  .section-intro { color: var(--muted); max-width: 680px; margin-bottom: 40px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 10px;
+    padding: 26px; display: flex; flex-direction: column;
+  }
+  .card .icon {
+    width: 44px; height: 44px; border-radius: 10px; background: var(--soft);
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 14px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--ink); }
+  .card p { color: var(--muted); font-size: 1rem; margin-bottom: 14px; }
+  .sources { margin-top: auto; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.82rem; color: var(--muted); }
+  .sources a { margin-right: 10px; }
+
+  .tag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .tag-card { border-left: 3px solid var(--taupe); background: var(--paper); padding: 22px 24px; border-radius: 6px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .tag-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .tag-card p { color: var(--muted); font-size: 1rem; }
+
+  .gallery { padding: 72px 0; background: var(--paper); border-top: 1px solid var(--line); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .gallery-item { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 0; }
+  .gallery-item svg { display: block; width: 100%; height: auto; }
+  .gallery-item figcaption { padding: 14px 18px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.95rem; color: var(--muted); }
+
+  .nri {
+    padding: 64px 0;
+    background: var(--soft);
+    border-top: 1px solid var(--line);
+  }
+  .nri h2 { font-size: 1.8rem; color: var(--slate-dark); margin-bottom: 14px; }
+  .nri p { max-width: 720px; color: var(--ink); }
+  .nri .nri-note { margin-top: 18px; color: var(--slate-dark); }
+
+  .cta { background: var(--slate-dark); color: #f3f1ec; padding: 72px 0; text-align: center; }
+  .cta h2 { font-size: 2rem; margin-bottom: 14px; }
+  .cta p { max-width: 620px; margin: 0 auto 28px; opacity: 0.92; }
+  .btn-light { background: #f3f1ec; color: var(--slate-dark); }
+  .btn-light:hover { background: var(--soft); color: var(--slate-dark); }
+  .cta .btn-outline { color: #f3f1ec; border-color: #f3f1ec; }
+  .cta .btn-outline:hover { background: rgba(255,255,255,0.08); color: #f3f1ec; }
+
+  footer { padding: 30px 0 110px; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.88rem; color: var(--muted); text-align: center; }
+
+  .wa-float {
+    position: fixed; right: 22px; bottom: 22px; z-index: 20;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--wa); color: #fff; text-decoration: none;
+    padding: 12px 18px; border-radius: 40px;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 600; font-size: 0.98rem;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  }
+  .wa-float:hover { filter: brightness(0.95); }
+  .wa-float svg { width: 22px; height: 22px; fill: #fff; }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .hero h1 { font-size: 2.1rem; }
+    h2.section-title { font-size: 1.7rem; }
+    .nav .phone { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Elder Care Services</a>
+    <ul>
+      <li><a href="#daily">Daily Living</a></li>
+      <li><a href="#health">Health &amp; Therapy</a></li>
+      <li><a href="#specialized">Specialized Care</a></li>
+      <li><a href="#nri">For NRI's</a></li>
+      <li><a class="phone" href="tel:+918904343875">8904343875</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Caring for older adults, like family</div>
+      <h1>Dependable, personal support for every stage of later life</h1>
+      <p>From everyday help at home to nursing, therapy, and comfort through every stage of life, our services are built to keep your loved ones safe, well, and connected, with the warmth a family would offer.</p>
+      <div class="phone-line">Call us directly: <a href="tel:+918904343875">8904343875</a></div>
+      <a class="btn" href="tel:+918904343875">Call now</a>
+      <a class="btn btn-outline" href="https://web.whatsapp.com/send?phone=918904343875" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="personal">
+    <div class="wrap">
+      <blockquote>
+        <strong><em>When families trust us with their elders, they are trusting us with the people who shaped their lives. That is a responsibility we hold with deep respect. Our approach is rooted in simple humanity—offering a gentle hand, unhurried companionship, and compassionate support that honors your loved one’s independence and spirit.</em></strong>
+      </blockquote>
+      <div class="sign">The Elder Care Services team</div>
+    </div>
+  </section>
+
+  <section class="block" id="daily">
+    <div class="wrap">
+      <div class="eyebrow">Category 01</div>
+      <h2 class="section-title">Personal &amp; Daily Living Care</h2>
+      <p class="section-intro">Practical, hands-on help so seniors can keep their routines, their dignity, and their independence.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="icon">🛁</div>
+          <h3>Personal hygiene</h3>
+          <p>Help with bathing, dressing, grooming, toileting, and feeding.</p>
+          <div class="sources">Sources: <a href="https://www.antaraseniorcare.com/blogs/types-of-elder-care-services-in-india/">1</a><a href="https://care.samarth.community/blog/long-distance-care-giving/types-of-elder-care-services-in-india/">2</a></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🦽</div>
+          <h3>Mobility &amp; transfer support</h3>
+          <p>Assistance with walking, getting in and out of bed or chairs, and using mobility aids like walkers or wheelchairs.</p>
+          <div class="sources">Sources: <a href="https://www.youtube.com/watch?v=eo1bBnofZDo&amp;t=339">1</a><a href="https://nursing.dpu.edu.in/blogs/elderly-care-tips-support">2</a></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🍲</div>
+          <h3>Household &amp; meal help</h3>
+          <p>Preparing balanced meals, grocery shopping, laundry, light housekeeping, and running errands.</p>
+          <div class="sources">Sources: <a href="https://care.samarth.community/blog/long-distance-care-giving/types-of-elder-care-services-in-india/">1</a><a href="https://www.antaraseniorcare.com/blogs/types-of-elder-care-services-in-india/">2</a></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🏠</div>
+          <h3>Home safety checks</h3>
+          <p>Spotting tripping hazards, improving lighting, and recommending grab bars or handrails.</p>
+          <div class="sources">Sources: <a href="https://nursing.dpu.edu.in/blogs/elderly-care-tips-support">1</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="health">
+    <div class="wrap">
+      <div class="eyebrow">Category 02</div>
+      <h2 class="section-title">Health, Nursing &amp; Therapy</h2>
+      <p class="section-intro">Clinical support and rehabilitation delivered with care, coordination, and attention to detail.</p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="icon">💊</div>
+          <h3>Medication management</h3>
+          <p>Setting up pill organizers, tracking schedules, and giving timely dose reminders.</p>
+          <div class="sources">Sources: <a href="https://caringplaces.com/what-services-do-seniors-need-most/">1</a><a href="https://divinuscare.com/learn-the-5-most-essential-services-older-adults-need/">2</a><a href="https://nursing.dpu.edu.in/blogs/elderly-care-tips-support">3</a></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🩺</div>
+          <h3>Home nursing &amp; clinical checks</h3>
+          <p>Monitoring vitals, wound care, post-surgery recovery support, and coordinating doctor visits.</p>
+          <div class="sources">Sources: <a href="https://agewellcare.in/blogs/what-are-the-different-types-of-elder-care-services/">1</a><a href="https://www.antaraseniorcare.com/blogs/types-of-elder-care-services-in-india/">2</a><a href="https://care.samarth.community/blog/long-distance-care-giving/types-of-elder-care-services-in-india/">3</a></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🤸</div>
+          <h3>Physiotherapy &amp; rehab</h3>
+          <p>Exercises to build strength, improve balance, and maintain joint mobility.</p>
+          <div class="sources">Sources: <a href="https://nursing.dpu.edu.in/blogs/elderly-care-tips-support">1</a><a href="https://www.antaraseniorcare.com/blogs/types-of-elder-care-services-in-india/">2</a><a href="https://care.samarth.community/blog/long-distance-care-giving/types-of-elder-care-services-in-india/">3</a></div>
+        </article>
+
+        <article class="card">
+          <div class="icon">🚐</div>
+          <h3>Transport to appointments</h3>
+          <p>Escorting seniors to hospitals, clinics, diagnostic labs, or routine checkups.</p>
+          <div class="sources">Sources: <a href="https://divinuscare.com/learn-the-5-most-essential-services-older-adults-need/">1</a><a href="https://www.antaraseniorcare.com/blogs/types-of-elder-care-services-in-india/">2</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="specialized">
+    <div class="wrap">
+      <div class="eyebrow">Category 03</div>
+      <h2 class="section-title">Companionship &amp; Specialized Care</h2>
+      <p class="section-intro">Emotional connection, memory support, family relief, and comfort when it matters most.</p>
+
+      <div class="tag-grid">
+        <div class="tag-card">
+          <h3>Companionship &amp; mental engagement</h3>
+          <p>Regular check-ins, conversation, reading, light hobbies, and outings to prevent loneliness.</p>
+        </div>
+        <div class="tag-card">
+          <h3>Dementia &amp; memory care</h3>
+          <p>Structured routines, cognitive activities, and extra safety supervision for memory loss or Alzheimer’s.</p>
+        </div>
+        <div class="tag-card">
+          <h3>Respite &amp; overnight care</h3>
+          <p>Short-term or night-shift relief so family caregivers can rest or manage work commitments.</p>
+        </div>
+        <div class="tag-card">
+          <h3>Palliative &amp; end-of-life care</h3>
+          <p>Comfort-focused symptom relief and emotional support for serious or advanced illnesses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="eyebrow">Our philosophy in pictures</div>
+      <h2 class="section-title">Care that feels like love</h2>
+      <p class="section-intro">Patience, gentle touch, and companionship at every step.</p>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A caregiver holding an elder's hand with a heart above them">
+            <rect width="400" height="300" fill="#e8e4dc"/>
+            <path d="M200 70 C185 45 150 50 150 80 C150 105 200 130 200 130 C200 130 250 105 250 80 C250 50 215 45 200 70 Z" fill="#c9a0a0" opacity="0.8"/>
+            <circle cx="130" cy="140" r="30" fill="#b59c84"/>
+            <path d="M95 300 C95 220 110 185 130 185 C150 185 165 220 165 300 Z" fill="#7d8f9c"/>
+            <circle cx="270" cy="130" r="32" fill="#d9bfa6"/>
+            <path d="M235 300 C235 215 250 180 270 180 C290 180 305 215 305 300 Z" fill="#9aa5a0"/>
+            <path d="M160 200 Q200 180 240 195" stroke="#8a7a6a" stroke-width="10" fill="none" stroke-linecap="round"/>
+          </svg>
+          <figcaption>Gentle hands, steady presence.</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A caregiver embracing an elder warmly">
+            <rect width="400" height="300" fill="#dfe6e2"/>
+            <circle cx="170" cy="110" r="32" fill="#c8b09a"/>
+            <path d="M125 300 C125 210 140 170 170 170 C200 170 215 210 215 300 Z" fill="#6f8577"/>
+            <circle cx="245" cy="120" r="28" fill="#e0c7ae"/>
+            <path d="M205 300 C205 225 220 185 245 185 C270 185 285 225 285 300 Z" fill="#8fa196"/>
+            <path d="M190 190 Q215 165 240 190" stroke="#7a6a5a" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M330 70 C322 55 302 58 302 75 C302 90 330 105 330 105 C330 105 358 90 358 75 C358 58 338 55 330 70 Z" fill="#c98a8a" opacity="0.7"/>
+          </svg>
+          <figcaption>Warmth that feels like family.</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A caregiver walking beside an elder with a cane">
+            <rect width="400" height="300" fill="#ebe5da"/>
+            <circle cx="150" cy="105" r="30" fill="#b9a08a"/>
+            <path d="M115 300 C115 210 130 165 150 165 C170 165 185 210 185 300 Z" fill="#5f7a6e"/>
+            <circle cx="255" cy="115" r="30" fill="#d6b9a0"/>
+            <path d="M220 300 C220 215 235 170 255 170 C275 170 290 215 290 300 Z" fill="#a3ada8"/>
+            <line x1="302" y1="170" x2="302" y2="300" stroke="#6a5a4a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M302 170 Q310 165 316 170" stroke="#6a5a4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M80 60 C72 45 52 48 52 65 C52 80 80 95 80 95 C80 95 108 80 108 65 C108 48 88 45 80 60 Z" fill="#c9a0a0" opacity="0.7"/>
+          </svg>
+          <figcaption>Walking together, at their pace.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="nri" id="nri">
+    <div class="wrap">
+      <div class="eyebrow">For NRI's</div>
+      <h2>Living abroad? Your parents are still in good hands.</h2>
+      <p>NRI's can arrange these services efficiently for their elderly parents back home, with clear updates and reliable coordination from start to finish. We give every family a personal touch, so you can rest assured your parents are being looked after with real care and attention.</p>
+      <p class="nri-note"><strong><em>Care isn’t just a service to us—it’s a human connection. We support your loved ones with patience, dignity, and genuine warmth, treating every senior not as a task to manage, but as family to cherish.</em></strong></p>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>Not sure where to start?</h2>
+      <p>Tell us about your loved one’s needs and we will help you find the right mix of care, at home and on your schedule.</p>
+      <a class="btn btn-light" href="tel:+918904343875">Call 8904343875</a>
+      <a class="btn btn-outline" href="https://web.whatsapp.com/send?phone=918904343875" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Phone &amp; WhatsApp: 8904343875. © Elder Care Services. Information on this page is for general guidance and is not a substitute for professional medical advice.</div>
+</footer>
+
+<a class="wa-float" href="https://web.whatsapp.com/send?phone=918904343875" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91A9.9 9.9 0 0 0 12.04 2zm5.8 14.13c-.25.7-1.45 1.34-2 1.4-.52.06-1.18.09-1.9-.12-.44-.13-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.48.78-2.21 1.05-2.51.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.08.92 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.3.15.47.13.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.23.57.36.08.13.08.74-.17 1.44z"/></svg>
+  WhatsApp
+</a>
+
+</body>
+</html>
